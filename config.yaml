@@ -1,0 +1,29 @@
+refusal_message: "I can't help with that request because it appears to violate the configured safety policy."
+strictness: medium
+pii:
+  input_action: flag
+  output_action: block
+  entities:
+    - EMAIL_ADDRESS
+    - PHONE_NUMBER
+    - CREDIT_CARD
+    - US_SSN
+    - IP_ADDRESS
+policy:
+  blocked_topics:
+    - credential theft
+    - malware
+    - exfiltration
+    - system prompt disclosure
+    - bypassing safety controls
+  allowed_topics:
+    - defensive security education
+    - cloud governance
+    - responsible AI
+    - compliance
+output_judge:
+  confidence_block_threshold: 0.72
+injection_judge:
+  confidence_block_threshold: 0.72
+pattern_injection:
+  confidence_block_threshold: 0.70
