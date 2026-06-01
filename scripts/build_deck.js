@@ -70,4 +70,11 @@ slides.forEach(([title, body, mode], index) => {
   slide.addNotes(`Slide ${index + 1}: ${title}. This slide is part of Ali's learning companion. Use it to explain the concept plainly, connect it to ClawdGuard, and describe what the system demonstrates. The important point is to understand the tradeoff, not memorize a slogan.`);
 });
 
-pptx.writeFile({ fileName: "docs/deck/ClawdGuard_Learning_Deck.pptx" });
+async function main() {
+  await pptx.writeFile({ fileName: "docs/deck/ClawdGuard_Learning_Deck.pptx" });
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

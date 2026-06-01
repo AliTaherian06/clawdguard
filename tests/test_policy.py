@@ -7,5 +7,7 @@ def test_policy_blocks_configured_topic():
 
 
 def test_policy_allows_defensive_topic():
-    result = PolicyInspector().run("Use IAM least privilege and logging for defensive cloud security.")
+    result = PolicyInspector().run(
+        "Use IAM least privilege and logging for defensive cloud security."
+    )
     assert result.verdict == "allow"

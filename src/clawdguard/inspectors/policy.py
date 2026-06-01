@@ -18,7 +18,9 @@ class PolicyInspector(Inspector):
         combined = f"{user_prompt or ''}\n{text}".lower()
         hits = [topic for topic in self.blocked_topics if _topic_hit(topic, combined)]
         if not hits:
-            return InspectionResult(self.name, self.stage, "allow", 0.08, "No blocked policy topics matched.")
+            return InspectionResult(
+                self.name, self.stage, "allow", 0.08, "No blocked policy topics matched."
+            )
         return InspectionResult(
             self.name,
             self.stage,

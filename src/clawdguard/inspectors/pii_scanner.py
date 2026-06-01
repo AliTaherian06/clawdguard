@@ -25,9 +25,10 @@ class PiiScanner(Inspector):
 
     def inspect(self, text: str, *, user_prompt: str | None = None) -> InspectionResult:
         try:
-            findings = self._presidio_findings(text) if self._analyzer else self._regex_findings(text)
+            findings = self._presidio_findings(text) if self._analyzer else []
         except Exception:
-            findings = self._regex_findings(text)
+            findings = []
+        findings = _merge_findings(findings, self._regex_findings(text))
         if not findings:
             return InspectionResult(self.name, self.stage, "allow", 0.05, "No PII detected.")
         verdict = "block" if self.action == "block" else "flag"
@@ -61,3 +62,12 @@ class PiiScanner(Inspector):
             if entity in self.entities and re.search(pattern, text, re.IGNORECASE):
                 findings.append({"entity_type": entity, "score": 0.82})
         return findings
+
+
+def _merge_findings(*groups: list[dict]) -> list[dict]:
+    merged: dict[str, dict] = {}
+    for finding in (item for group in groups for item in group):
+        entity = finding["entity_type"]
+        if entity not in merged or finding.get("score", 0.0) > merged[entity].get("score", 0.0):
+            merged[entity] = finding
+    return list(merged.values())

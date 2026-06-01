@@ -13,4 +13,5 @@ serve:
 	clawdguard serve
 
 deck:
-	node scripts/build_deck.js
+	npm ci --ignore-scripts
+	npm run deck

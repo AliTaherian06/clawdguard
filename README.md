@@ -51,7 +51,7 @@ Dashboard: `http://localhost:8501`
 
 Start with the deck. It teaches the concepts the code implements: [docs/deck/ClawdGuard_Learning_Deck.pptx](docs/deck/ClawdGuard_Learning_Deck.pptx).
 
-The source is in [docs/deck/deck_source.md](docs/deck/deck_source.md), and the reproducible build script is [scripts/build_deck.js](scripts/build_deck.js).
+The source is in [docs/deck/deck_source.md](docs/deck/deck_source.md). To regenerate the deck, run `npm ci --ignore-scripts && npm run deck`.
 
 ## Project Layout
 
@@ -85,7 +85,7 @@ The `attacks/` directory includes 15 jailbreak or injection attempts, 10 benign 
 
 ## Dashboard
 
-![Dashboard screenshot placeholder](docs/img/dashboard.png)
+![ClawdGuard dashboard](docs/img/dashboard.png)
 
 Run `clawdguard serve`, then open `http://localhost:8501`. The dashboard shows total requests, block rate, blocks by stage, blocks by inspector, block rate over time, and a filterable event table.
 

@@ -59,5 +59,7 @@ minute["block_rate"] = minute["blocks"] / minute["requests"].clip(lower=1)
 st.line_chart(minute["block_rate"])
 
 st.subheader("Recent events")
-verdicts = st.multiselect("Filter verdicts", sorted(df["verdict"].unique()), default=sorted(df["verdict"].unique()))
+verdicts = st.multiselect(
+    "Filter verdicts", sorted(df["verdict"].unique()), default=sorted(df["verdict"].unique())
+)
 st.dataframe(df[df["verdict"].isin(verdicts)], use_container_width=True, hide_index=True)

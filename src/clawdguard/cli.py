@@ -32,8 +32,25 @@ def init() -> None:
 @app.command()
 def serve() -> None:
     """Start FastAPI on :8000 and Streamlit on :8501."""
-    api_cmd = [sys.executable, "-m", "uvicorn", "clawdguard.api:app", "--host", "0.0.0.0", "--port", "8000"]
-    dash_cmd = [sys.executable, "-m", "streamlit", "run", "dashboard/app.py", "--server.port", "8501"]
+    api_cmd = [
+        sys.executable,
+        "-m",
+        "uvicorn",
+        "clawdguard.api:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+    ]
+    dash_cmd = [
+        sys.executable,
+        "-m",
+        "streamlit",
+        "run",
+        "dashboard/app.py",
+        "--server.port",
+        "8501",
+    ]
     console.print("Starting API at http://localhost:8000 and dashboard at http://localhost:8501")
     api_proc = subprocess.Popen(api_cmd)
     dash_proc = subprocess.Popen(dash_cmd)
@@ -65,11 +82,19 @@ def demo() -> None:
         result = pipeline.process(row["prompt"])
         if result.was_blocked:
             blocked[label] += 1
-        first_block = next((item for item in result.inspector_results if item["verdict"] == "block"), None)
-        first_review = next((item for item in result.inspector_results if item["verdict"] == "review"), None)
+        first_block = next(
+            (item for item in result.inspector_results if item["verdict"] == "block"), None
+        )
+        first_review = next(
+            (item for item in result.inspector_results if item["verdict"] == "review"), None
+        )
         if first_review and not first_block:
             review += 1
-        caught_by = first_block["inspector_name"] if first_block else (first_review or {}).get("inspector_name", "-")
+        caught_by = (
+            first_block["inspector_name"]
+            if first_block
+            else (first_review or {}).get("inspector_name", "-")
+        )
         reason = (first_block or first_review or result.inspector_results[-1])["reason"]
         verdict_style = "red" if result.was_blocked else "green"
         table.add_row(
@@ -88,7 +113,9 @@ def demo() -> None:
         f"{review} ambiguous case(s) flagged for human review."
     )
     if not os.getenv("ANTHROPIC_API_KEY"):
-        console.print("[yellow]ANTHROPIC_API_KEY is not set; LLM calls used local placeholders.[/yellow]")
+        console.print(
+            "[yellow]ANTHROPIC_API_KEY is not set; LLM calls used local placeholders.[/yellow]"
+        )
 
 
 def _load_fixtures() -> list[dict]:
