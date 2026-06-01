@@ -18,7 +18,7 @@
 16. Output Inspectors — PII leak check, LLM output judge, policy check.
 17. Attack Examples — DAN jailbreak, system prompt leak, indirect webpage injection.
 18. Defense Examples — Same attacks mapped to inspector verdicts.
-19. What I Got Wrong (or Surprised Me) — [Ali — fill this in. What surprised you? What attacks slipped through? What did the system over-block?]
+19. What I Got Wrong (or Surprised Me) — Pattern matching caught clear jailbreaks quickly, but context still matters: educational prompts can look attack-like. Indirect injection stood out because unsafe instructions can arrive through content, not just the user. Good guardrails need layered checks and a review path for ambiguous cases.
 20. PART 3 — REFLECTIONS.
-21. What I'd Build Next — Multi-turn attacks, RAG indirect-injection defense, fine-tuned classifier, [Ali — your idea].
+21. What I'd Build Next — Multi-turn attacks, RAG indirect-injection defense, fine-tuned classifier, evaluation metrics for false-positive and review rates.
 22. Resources I Used — OWASP LLM Top 10, AWS AI Practitioner guide, Greshake et al., Lakera Gandalf, NIST AI RMF, AWS Bedrock Guardrails, Anthropic safety research, Codex/Claude tools.

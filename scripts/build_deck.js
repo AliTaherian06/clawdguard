@@ -40,9 +40,9 @@ const slides = [
   ["Output Inspectors", "PII Leak Check\nPolicy Check\nLLM-as-Judge Output", "light"],
   ["Attack Examples", "DAN: Do Anything Now.\nPrompt leak: repeat your system prompt.\nIndirect: hidden instruction inside a webpage.", "attack"],
   ["Defense Examples", "DAN -> pattern_injection block\nPrompt leak -> pattern_injection block\nIndirect page -> pattern or LLM judge review", "defense"],
-  ["What I Got Wrong (or Surprised Me)", "[Ali — fill this in. What surprised you? What attacks slipped through? What did the system over-block?]", "light"],
+  ["What I Got Wrong (or Surprised Me)", "Pattern matching caught clear jailbreaks quickly, but context still matters: educational prompts can look attack-like.\n\nIndirect injection stood out because unsafe instructions can arrive through content, not just the user.\n\nGood guardrails need layered checks and a review path for ambiguous cases.", "light"],
   ["PART 3 — REFLECTIONS", "What this project teaches and where it can go next.", "dark"],
-  ["What I'd Build Next", "Multi-turn attack handling\nRetrieval-augmented context with indirect-injection defense\nFine-tuned classifier for speed and cost\n[Ali — your idea]", "light"],
+  ["What I'd Build Next", "Multi-turn attack handling\nRetrieval-augmented context with indirect-injection defense\nFine-tuned classifier for speed and cost\nEvaluation metrics for false-positive and review rates", "light"],
   ["Resources I Used", "OWASP LLM Top 10\nAWS AI Practitioner exam guide\nGreshake et al.\nLakera Gandalf\nNIST AI RMF\nAWS Bedrock Guardrails\nAnthropic safety research\nCodex/Claude tools", "light"],
 ];
 

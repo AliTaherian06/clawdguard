@@ -1,19 +1,17 @@
 I built ClawdGuard, an LLM guardrails learning project focused on prompt injection, jailbreak detection, PII scanning, output safety checks, and responsible AI.
 
-The goal was practical: build something I can run, demo, and explain. ClawdGuard sits between a user and Claude, inspects the input, calls the model only when the prompt looks safe, checks the output, and logs every guardrail decision to SQLite. It also includes a Streamlit dashboard, attack fixtures, tests, and a learning deck for anyone curious about LLM security.
+ClawdGuard sits between a user and Claude: it inspects prompts, only sends safe requests to the model, checks responses, and logs each decision to SQLite. The repo includes a dashboard, 30 fixtures, tests, and a learning deck.
 
-I built ClawdGuard by architecting the system and directing AI coding tools through the implementation. This is how modern engineering teams ship — and learning to do it well is a skill in itself. I chose the architecture, defined the policy layers, curated the attack catalog, reviewed the generated code, and shaped the final learning artifact.
+I built ClawdGuard by architecting the system and directing AI coding tools through the implementation. This is how modern engineering teams ship, and learning to do it well is a skill in itself. I selected the architecture, defined policy layers, curated fixtures, reviewed generated code, and verified the final artifact.
 
-A few things I learned:
+Three things I learned:
 
-[Ali: fill in one specific thing you learned about prompt injection]
+- Prompt injection works because LLMs cannot reliably separate instructions from data, especially when an instruction is hidden in a document or webpage.
+- Layered defense matters: pattern checks, PII scanning, model-based judging, and a human-review path catch different risks.
+- AI-assisted development still requires judgment. Testing exposed issues in PII fallback behavior and deck generation that needed correction.
 
-[Ali: fill in one specific thing you learned about guardrails or responsible AI]
+The repo includes a free learning deck explaining the core concepts plainly.
 
-[Ali: fill in one specific thing you learned about directing AI coding tools]
-
-The repo includes a free learning deck that explains LLMs, prompt injection, direct vs. indirect attacks, layered guardrails, and responsible AI concepts in plain English.
-
-I’m looking for AI/security, cloud, GRC, or responsible-AI internship opportunities in Northern Virginia and would love to connect with people working on AI safety and applied security.
+I’m looking for AI/security, cloud, GRC, or responsible-AI internship opportunities in Northern Virginia and would love to connect with people working on AI safety.
 
 #AISecurity #LLMSecurity #PromptInjection #ResponsibleAI #BuildInPublic #Internships #GMU

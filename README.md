@@ -95,7 +95,10 @@ This is an educational portfolio artifact, not a production-ready security produ
 
 ## What I Learned
 
-<!-- Ali: write 3-5 bullet points here. Specifics > generalities. -->
+- Prompt injection is difficult because an LLM cannot reliably separate instructions from data. An unsafe instruction can arrive directly from a user or indirectly through content such as a document or webpage.
+- Layered guardrails matter. Fast pattern checks, PII scanning, model-based judging, and local policy rules catch different types of risk.
+- A guardrail system has to balance security with usability. Benign and ambiguous fixtures are important because blocking every suspicious phrase would create false positives.
+- Directing AI coding tools still requires human judgment. Reviewing the generated implementation, running tests, and checking the deck exposed issues that needed correction before the project was ready to share.
 
 ## Credits and Inspiration
 
